@@ -108,7 +108,7 @@ if (customerPage) {
     };
 
     const cleanName = (value) => value
-        .replace(/[^\p{L} ]/gu, '')
+        .replace(/[^\p{L} -]/gu, '')
         .replace(/\s+/g, ' ')
         .replace(/^\s+/, '');
 

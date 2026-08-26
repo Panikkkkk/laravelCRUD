@@ -49,8 +49,8 @@ class CustomerController extends Controller
     private function validatedData(Request $request): array
     {
         $validated = $request->validate([
-            'first_name' => ['required', 'string', 'max:100', 'regex:/^\p{L}+(?: \p{L}+)*$/u'],
-            'last_name' => ['required', 'string', 'max:100', 'regex:/^\p{L}+(?: \p{L}+)*$/u'],
+            'first_name' => ['required', 'string', 'max:100', 'regex:/^\p{L}+(?:[ -]\p{L}+)*$/u'],
+            'last_name' => ['required', 'string', 'max:100', 'regex:/^\p{L}+(?:[ -]\p{L}+)*$/u'],
             'phone_number' => ['required', 'string', 'regex:/^(?:\+63\s?)?9\d{2}\s?\d{3}\s?\d{4}$/'],
             'email' => ['required', 'string', 'email', 'max:255'],
         ]);

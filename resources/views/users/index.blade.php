@@ -40,11 +40,11 @@
                 <div class="customer-fields">
                     <div class="field-group">
                         <label for="first_name">First name</label>
-                        <input id="first_name" name="first_name" type="text" placeholder="e.g. Juan" pattern="[A-Za-z]+(?: [A-Za-z]+)* ?" title="Use letters and spaces only" maxlength="100" required>
+                        <input id="first_name" name="first_name" type="text" placeholder="e.g. Juan" pattern="[A-Za-z]+(?:[ -][A-Za-z]+)* ?" title="Use letters, spaces, and hyphens only" maxlength="100" required>
                     </div>
                     <div class="field-group">
                         <label for="last_name">Last name</label>
-                        <input id="last_name" name="last_name" type="text" placeholder="e.g. Dela Cruz" pattern="[A-Za-z]+(?: [A-Za-z]+)* ?" title="Use letters and spaces only" maxlength="100" required>
+                        <input id="last_name" name="last_name" type="text" placeholder="e.g. DelaCruz" pattern="[A-Za-z]+(?:[ -][A-Za-z]+)* ?" title="Use letters, spaces, and hyphens only" maxlength="100" required>
                     </div>
                     <div class="field-group">
                         <label for="phone_number">Phone number</label>

@@ -51,13 +51,13 @@ class ExampleTest extends TestCase
         $this->withSession(['admin_authenticated' => true]);
 
         $create = $this->postJson('/customers', [
-            'first_name' => 'Juan',
+            'first_name' => 'Juan-Pedro',
             'last_name' => 'Dela Cruz',
             'phone_number' => '917 123 4567',
             'email' => 'juan@example.com',
         ]);
 
-        $create->assertCreated()->assertJsonPath('customer.first_name', 'Juan');
+        $create->assertCreated()->assertJsonPath('customer.first_name', 'Juan-Pedro');
         $customer = Customer::firstOrFail();
         $this->assertDatabaseHas('customers', [
             'email' => 'juan@example.com',
