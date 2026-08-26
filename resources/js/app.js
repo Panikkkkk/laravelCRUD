@@ -59,7 +59,7 @@ if (customerPage) {
         editingId = customer.id;
         customerForm.elements.first_name.value = customer.first_name;
         customerForm.elements.last_name.value = customer.last_name;
-        customerForm.elements.phone_number.value = phoneWithoutPrefix(customer.phone_number).replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+        customerForm.elements.phone_number.value = formatLocalPhone(customer.phone_number);
         customerForm.elements.email.value = customer.email;
         submitLabel.textContent = 'Save changes';
         submitButton.querySelector('svg').innerHTML = '<path d="m5 12 4 4L19 6"/>';
@@ -89,11 +89,47 @@ if (customerPage) {
 
     const phoneWithoutPrefix = (phone) => String(phone).replace(/\D/g, '').replace(/^63/, '');
 
+    const formatLocalPhone = (phone) => {
+        const digits = phoneWithoutPrefix(phone).slice(0, 10);
+
+        if (digits && !digits.startsWith('9')) {
+            return '';
+        }
+
+        return [digits.slice(0, 3), digits.slice(3, 6), digits.slice(6, 10)]
+            .filter(Boolean)
+            .join(' ');
+    };
+
     const normalizedPhone = (phone) => {
         const digits = phoneWithoutPrefix(phone);
 
         return `+63 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 10)}`;
     };
+
+    const cleanName = (value) => value
+        .replace(/[^\p{L} ]/gu, '')
+        .replace(/\s+/g, ' ')
+        .replace(/^\s+/, '');
+
+    customerForm.querySelectorAll('input[name="first_name"], input[name="last_name"]').forEach((input) => {
+        input.addEventListener('input', () => {
+            input.value = cleanName(input.value);
+        });
+    });
+
+    customerForm.elements.phone_number.addEventListener('input', (event) => {
+        const input = event.currentTarget;
+        const rawDigits = String(input.value).replace(/\D/g, '');
+
+        input.value = formatLocalPhone(rawDigits);
+
+        if (rawDigits && !rawDigits.startsWith('9')) {
+            setMessage('Philippine mobile numbers must start with 9.', 'error');
+        } else if (formMessage.classList.contains('error')) {
+            setMessage('');
+        }
+    });
 
     customerForm.addEventListener('submit', async (event) => {
         event.preventDefault();

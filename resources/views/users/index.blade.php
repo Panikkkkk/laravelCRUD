@@ -40,17 +40,17 @@
                 <div class="customer-fields">
                     <div class="field-group">
                         <label for="first_name">First name</label>
-                        <input id="first_name" name="first_name" type="text" placeholder="e.g. Juan" maxlength="100" required>
+                        <input id="first_name" name="first_name" type="text" placeholder="e.g. Juan" pattern="[A-Za-z]+(?: [A-Za-z]+)* ?" title="Use letters and spaces only" maxlength="100" required>
                     </div>
                     <div class="field-group">
                         <label for="last_name">Last name</label>
-                        <input id="last_name" name="last_name" type="text" placeholder="e.g. Dela Cruz" maxlength="100" required>
+                        <input id="last_name" name="last_name" type="text" placeholder="e.g. Dela Cruz" pattern="[A-Za-z]+(?: [A-Za-z]+)* ?" title="Use letters and spaces only" maxlength="100" required>
                     </div>
                     <div class="field-group">
                         <label for="phone_number">Phone number</label>
                         <div class="phone-input-wrap">
                             <span class="phone-prefix" aria-hidden="true">+63</span>
-                            <input id="phone_number" name="phone_number" type="tel" inputmode="numeric" placeholder="917 123 4567" pattern="^9\d{2}\s?\d{3}\s?\d{4}$" title="Enter a Philippine mobile number without the +63 prefix, e.g. 917 123 4567" maxlength="12" required>
+                            <input id="phone_number" name="phone_number" type="tel" inputmode="numeric" placeholder="934 123 1231" pattern="^9\d{2} \d{3} \d{4}$" title="Enter exactly 10 digits starting with 9, e.g. 934 123 1231" maxlength="12" required>
                         </div>
                     </div>
                     <div class="field-group">

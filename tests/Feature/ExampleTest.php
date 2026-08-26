@@ -80,10 +80,10 @@ class ExampleTest extends TestCase
         $this->withSession(['admin_authenticated' => true]);
 
         $this->postJson('/customers', [
-            'first_name' => 'Juan',
-            'last_name' => 'Dela Cruz',
+            'first_name' => 'Juan3',
+            'last_name' => 'Dela@Cruz',
             'phone_number' => '+69 917 123 4567',
             'email' => 'not-an-email',
-        ])->assertUnprocessable()->assertJsonValidationErrors(['phone_number', 'email']);
+        ])->assertUnprocessable()->assertJsonValidationErrors(['first_name', 'last_name', 'phone_number', 'email']);
     }
 }
